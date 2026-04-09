@@ -26,20 +26,20 @@ echo -e "\n${GREEN}Analyzing profile: $GPU_NAME (${GPU_VRAM}GB VRAM) | RAM: ${SY
 
 # VRAM-Based Model Routing Logic
 if [ "$GPU_VRAM" -ge 24 ]; then
-    echo -e "${CYAN}[Workstation / SOTA Profile Detected]${NC} Allocating heavy-weight models (30B+)."
-    MODEL_DEFAULT="qwen2.5-coder:32b"
-    MODEL_ARCH="gemma4:31b"
-    MODEL_FAST="qwen2.5-coder:14b"
-elif [ "$GPU_VRAM" -ge 8 ]; then
-    echo -e "${CYAN}[Performance / Laptop Profile Detected]${NC} Allocating highly efficient models (7B-9B)."
-    MODEL_DEFAULT="qwen2.5-coder:7b"
-    MODEL_ARCH="glm4:9b"
-    MODEL_FAST="qwen2.5-coder:3b"
+    echo -e "${CYAN}[Workstation / RTX 4090 Profile Detected]${NC} Allocating heavy-weight models (30B+)."
+    MODEL_DEFAULT="qwen3.5-coder:32b"
+    MODEL_ARCH="qwen3.5:32b"
+    MODEL_FAST="qwen3.5-coder:14b"
+elif [ "$GPU_VRAM" -ge 7 ]; then
+    echo -e "${CYAN}[Performance / RTX 5050 Profile Detected]${NC} Allocating Qwen 3.5 reduced models (3B)."
+    MODEL_DEFAULT="qwen3.5-coder:3b"
+    MODEL_ARCH="qwen3.5:3b"
+    MODEL_FAST="qwen3.5-coder:1.5b"
 else
     echo -e "${CYAN}[Lightweight Profile Detected]${NC} Allocating ultra-light models to prevent offloading."
-    MODEL_DEFAULT="qwen2.5-coder:3b"
-    MODEL_ARCH="gemma:2b"
-    MODEL_FAST="qwen2.5-coder:1.5b"
+    MODEL_DEFAULT="qwen3.5-coder:1.5b"
+    MODEL_ARCH="qwen3.5:0.5b"
+    MODEL_FAST="qwen3.5-coder:0.5b"
 fi
 
 BIN_DIR="$HOME/.local/bin"

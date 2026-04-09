@@ -26,9 +26,9 @@ During setup, you will be asked to confirm your hardware specifications. Based o
 
 | Profile | VRAM | Default (`code`) | Architecture (`arch`) | Fast Execution (`fast`) |
 |----------|-------|------------------|-----------------------|-------------------------|
-| **SOTA** | ≥ 24GB| Qwen 2.5 Coder 32B | Gemma 4 31B | Qwen 2.5 Coder 14B |
-| **Performance** | ≥ 8GB | Qwen 2.5 Coder 7B | GLM 4 9B | Qwen 2.5 Coder 3B |
-| **Lightweight** | < 8GB | Qwen 2.5 Coder 3B | Gemma 2B | Qwen 2.5 Coder 1.5B |
+| **SOTA (RTX 4090)** | ≥ 24GB| Qwen 3.5 Coder 32B | Qwen 3.5 32B | Qwen 3.5 Coder 14B |
+| **Perf (RTX 5050)** | ≥ 7GB | Qwen 3.5 Coder 3B | Qwen 3.5 3B | Qwen 3.5 Coder 1.5B |
+| **Lightweight** | < 7GB | Qwen 3.5 Coder 1.5B | Qwen 3.5 0.5B | Qwen 3.5 Coder 0.5B |
 
 ## Usage
 
